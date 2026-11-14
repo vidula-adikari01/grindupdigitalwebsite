@@ -128,7 +128,7 @@ export function PortfolioGrid() {
           {landscapeVideos.length ? (
             <motion.div
               layout
-              className={`mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:gap-6 ${
+              className={`mx-auto grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:gap-6 ${
                 portraitVideos.length ? "mt-3 sm:mt-5 lg:mt-6" : ""
               }`}
             >

@@ -18,8 +18,8 @@ export const navItems = [
 
 export const contactDetails = {
   email: "grindupdigital@gmail.com",
-  phoneDisplay: "+94 71 72 95 202",
-  phoneHref: "+94717295202",
+  phoneDisplay: "+94 76 770 0590",
+  phoneHref: "+94767700590",
 };
 
 export const socialLinks = [
@@ -418,7 +418,7 @@ export const showcaseVideos: ShowcaseVideo[] = [
     poster: "/videos/showcase/showcase-1.jpg",
     category: "Automotive",
     stats: [
-      { value: "150K+", label: "Total views" },
+      { value: "350K+", label: "Total views" },
       { value: "#1", label: "On client's channel" },
     ],
   },
