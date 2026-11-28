@@ -17,7 +17,7 @@ export const navItems = [
 ];
 
 export const contactDetails = {
-  email: "grindupdigital@gmail.com",
+  email: "hello@grindupdigital.com",
   phoneDisplay: "+94 76 770 0590",
   phoneHref: "+94767700590",
 };
