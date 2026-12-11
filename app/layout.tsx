@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   },
   description:
     "GrindUp Digital helps startups and growing businesses build polished, credible, growth-ready digital brands.",
+  other: {
+    "business-profile-verification": "xin6f7hyOF0_sAaiwgnIHwpoHuUcNp8GhbXbqxzlMR0",
+  },
 };
 
 export default function RootLayout({
