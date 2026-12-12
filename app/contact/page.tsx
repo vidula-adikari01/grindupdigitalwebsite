@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ContactForm } from "../../components/contact-form";
 import { Footer } from "../../components/footer";
 import { Navbar } from "../../components/navbar";
@@ -89,7 +90,9 @@ export default function ContactPage() {
               </div>
             </div>
           </div>
-          <ContactForm />
+          <Suspense>
+            <ContactForm />
+          </Suspense>
         </div>
       </section>
       <Footer />

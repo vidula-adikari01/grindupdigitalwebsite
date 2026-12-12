@@ -112,13 +112,21 @@ export const workItems = [
     href: "https://www.prismfilm.net/",
   },
   {
+    title: "Catch",
+    category: "Systems & Automations",
+    slug: "catch",
+    text: "Sales automation & lead follow-up system",
+    metric: "Unified inbox system",
+    accent: "from-brand via-cyan to-zinc-950",
+    href: "/portfolio/catch",
+  },
+  {
     title: "Online Computer Spare Parts Management System",
-    category: "SaaS",
+    category: "Systems & Automations",
     slug: "online-computer-spare-parts-management-system",
     text: "A workflow-focused software solution designed for spare parts operations and efficient business management.",
     metric: "Business software",
     accent: "from-cyan via-brand to-zinc-950",
-    
   },
   {
     title: "Brand Post Concept 01",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BentoGrid } from "../components/bento-grid";
+import { CatchBanner } from "../components/catch/banner";
 import { FinalCTA } from "../components/final-cta";
 import { Footer } from "../components/footer";
 import { Hero } from "../components/hero";
@@ -30,6 +31,7 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+      <CatchBanner />
       <PricingSection />
       <section className="px-4 py-24">
         <div className="mx-auto max-w-6xl">

@@ -8,7 +8,7 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { navItems } from "../data/site";
 
-export function Navbar() {
+export function Navbar({ light = false }: { light?: boolean }) {
   const pathname = usePathname();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -21,10 +21,12 @@ export function Navbar() {
       className="fixed left-1/2 top-4 z-50 w-[calc(100%-2rem)] max-w-[920px] -translate-x-1/2"
       style={{ maxWidth: 920 }}
     >
-      <nav className="relative flex items-center justify-between rounded-full border border-zinc-800 bg-zinc-900/45 px-4 py-3 shadow-2xl shadow-black/20 backdrop-blur-md">
+      <nav className={`relative flex items-center justify-between rounded-full border px-4 py-3 backdrop-blur-md ${
+        light ? "border-zinc-200 bg-white/80 text-zinc-950 shadow-lg shadow-zinc-900/5" : "border-zinc-800 bg-zinc-900/45 shadow-2xl shadow-black/20"
+      }`}>
         <Link href="/" className="flex items-center gap-2" aria-label="GrindUp Digital home">
           <Image
-            src="/logo/GrindUp_logo_white.png"
+            src={light ? "/logo/GrindUp_logo_black.png" : "/logo/GrindUp_logo_white.png"}
             width={12345}
             height={4059}
             alt="GrindUp Digital"
@@ -41,7 +43,7 @@ export function Navbar() {
                 key={item.label}
                 href={item.href}
                 className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
-                  active ? "text-white" : "text-zinc-400 hover:text-white"
+                  light ? "text-zinc-950" : active ? "text-white" : "text-zinc-400 hover:text-white"
                 }`}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
@@ -49,7 +51,7 @@ export function Navbar() {
                 {(hoveredIndex === index || active) && (
                   <motion.div
                     layoutId="navbar-hover"
-                    className="absolute inset-0 rounded-full bg-zinc-800"
+                    className={`absolute inset-0 rounded-full ${light ? "bg-zinc-100" : "bg-zinc-800"}`}
                     initial={false}
                     transition={{ type: "spring", stiffness: 500, damping: 30 }}
                   />
@@ -63,14 +65,16 @@ export function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           <Link
             href="/contact"
-            className="shimmer-btn rounded-full bg-white px-4 py-2 text-sm font-bold text-zinc-950 shadow-lg shadow-white/10 transition hover:bg-zinc-200"
+            className={`rounded-full px-4 py-2 text-sm font-bold transition ${
+              light ? "bg-zinc-950 !text-white hover:bg-zinc-800" : "shimmer-btn bg-white text-zinc-950 shadow-lg shadow-white/10 hover:bg-zinc-200"
+            }`}
           >
             Book a Call
           </Link>
         </div>
 
         <button
-          className="p-2 text-zinc-400 transition hover:text-white md:hidden"
+          className={`p-2 transition md:hidden ${light ? "text-zinc-700" : "text-zinc-400 hover:text-white"}`}
           onClick={() => setMobileMenuOpen((value) => !value)}
           aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileMenuOpen}
@@ -84,7 +88,7 @@ export function Navbar() {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute left-0 right-0 top-full mt-2 rounded-2xl border border-zinc-800 bg-zinc-900/95 p-4 backdrop-blur-md md:hidden"
+          className="absolute left-0 right-0 top-full mt-2 rounded-2xl border border-zinc-800 bg-zinc-900/95 p-4 text-white backdrop-blur-md md:hidden"
         >
           <div className="flex flex-col gap-2">
             {navItems.map((item) => (

@@ -1,11 +1,14 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Send } from "lucide-react";
 import { contactDetails } from "../data/site";
 
 export function ContactForm() {
   const [status, setStatus] = useState("");
+  // /contact?project=catch arrives with Catch already selected.
+  const fromCatch = useSearchParams().get("project") === "catch";
 
   return (
     <form
@@ -55,12 +58,16 @@ export function ContactForm() {
         </label>
         <label className="grid gap-2 text-sm font-medium text-zinc-300">
           Project type
-          <select name="project" className="h-12 rounded-xl border border-zinc-800 bg-zinc-950 px-4 text-white">
+          <select
+            name="project"
+            defaultValue={fromCatch ? "Catch (sales automation)" : undefined}
+            className="h-12 rounded-xl border border-zinc-800 bg-zinc-950 px-4 text-white">
             <option>Full digital presence</option>
             <option>Social media content</option>
             <option>Video production</option>
             <option>Brand identity</option>
             <option>Website or landing page</option>
+            <option>Catch (sales automation)</option>
           </select>
         </label>
         <label className="grid gap-2 text-sm font-medium text-zinc-300">
