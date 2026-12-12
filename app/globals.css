@@ -188,3 +188,10 @@ textarea {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Gentle drift for the Catch channel icons (components/catch/channels.tsx). */
+@keyframes channel-float {
+  50% {
+    transform: translate(var(--float-x), var(--float-y)) rotate(var(--float-rotate));
+  }
+}

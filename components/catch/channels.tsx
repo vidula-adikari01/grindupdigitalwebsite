@@ -1,10 +1,10 @@
 "use client";
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useRef } from "react";
+import Image from "next/image";
+import { useRef, type CSSProperties } from "react";
 
 export type Channel = "whatsapp" | "messenger" | "instagram" | "facebook";
-
 
 const backgrounds: Record<Channel, string> = {
   whatsapp: "#25D366",
@@ -56,81 +56,52 @@ export function ChannelIcon({ channel, className = "" }: { channel: Channel; cla
   );
 }
 
-// A round, raised version of the icon for the large floating ones.
-function Coin({ channel }: { channel: Channel }) {
-  return (
-    <span className="relative block h-full w-full">
-      <span
-        className="absolute inset-0 translate-x-[7%] translate-y-[4%] rounded-full brightness-[0.55]"
-        style={{ background: backgrounds[channel] }}
-      />
-      <span
-        className="absolute inset-0 flex items-center justify-center rounded-full shadow-[inset_4px_5px_9px_rgba(255,255,255,0.45),inset_-5px_-7px_12px_rgba(0,0,0,0.22)]"
-        style={{ background: backgrounds[channel] }}
-      >
-        <span className="flex h-full w-full items-center justify-center drop-shadow-[3px_4px_1px_rgba(0,0,0,0.28)]">
-          <Glyph channel={channel} />
-        </span>
-      </span>
-    </span>
-  );
-}
-
 // x / y are where each icon flies in from, in pixels.
 export type FloatingIcon = { channel: Channel; className: string; x: number; y: number; delay: number };
 
-// Sideways motion blur: many copies spread along one line and averaged together
-// ("plus-lighter" with equal opacity), so the whole coin smears like a fast photo.
-const COPIES = 17;
-const BLUR = 13; // total smear once landed, as % of the icon size
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-// Channel coins that rush in and stay motion-blurred, the first time their area is scrolled into view.
+// Channel coins that rush in the first time their area is scrolled into view, then float.
+// Each coin is one pre-blurred picture (scripts/generate-channel-coins.mjs), so scrolling stays smooth.
 // The whole area is watched, not each icon, because icons start outside the screen.
 export function FloatingChannels({ icons }: { icons: FloatingIcon[] }) {
   const reduceMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const entered = useInView(ref, { once: true, amount: 0.4 });
+  const onScreen = useInView(ref);
 
   return (
     <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
       {icons.map((icon, position) => {
-        const transition = { duration: 1.1, delay: icon.delay, ease: EASE };
+        // Each icon has its own pace and direction, so they never move in step.
+        const side = position % 2 ? -1 : 1;
+        const float = {
+          "--float-x": `${side * 5}px`,
+          "--float-y": `${side * -9}px`,
+          "--float-rotate": `${side * 4}deg`,
+          animation: `channel-float ${4.5 + position * 0.6}s ease-in-out ${icon.delay + 1}s infinite`,
+          animationPlayState: onScreen ? "running" : "paused",
+        } as CSSProperties;
 
         return (
           <motion.span
             key={icon.channel + icon.className}
             className={`absolute ${icon.className}`}
             initial={reduceMotion ? false : { opacity: 0, x: icon.x * 1.5, y: icon.y * 1.5 }}
-            animate={inView ? { opacity: 1, x: 0, y: 0 } : undefined}
-            transition={transition}
+            animate={entered ? { opacity: 1, x: 0, y: 0 } : undefined}
+            transition={{ duration: 1.1, delay: icon.delay, ease: EASE }}
           >
-            {/* Gentle float once landed. Each icon has its own pace and direction, so they never move in step. */}
-            <motion.span
-              className="relative isolate block h-full w-full blur-[0.6px]"
-              animate={
-                reduceMotion || !inView
-                  ? undefined
-                  : { y: [0, position % 2 ? 9 : -9, 0], x: [0, position % 2 ? -5 : 5, 0], rotate: [0, position % 2 ? -4 : 4, 0] }
-              }
-              transition={{ duration: 4.5 + position * 0.6, delay: icon.delay + 1, repeat: Infinity, ease: "easeInOut" }}
-            >
-              {Array.from({ length: COPIES }, (_, index) => {
-                const offset = (index / (COPIES - 1) - 0.5) * BLUR;
-                return (
-                  <motion.span
-                    key={index}
-                    className="absolute inset-0 mix-blend-plus-lighter"
-                    style={{ opacity: 1 / COPIES }}
-                    initial={reduceMotion ? { x: `${offset}%` } : { x: `${offset * 7}%` }}
-                    animate={inView ? { x: `${offset}%` } : undefined}
-                    transition={transition}
-                  >
-                    <Coin channel={icon.channel} />
-                  </motion.span>
-                );
-              })}
-            </motion.span>
+            <span className="block h-full w-full" style={entered && !reduceMotion ? float : undefined}>
+              {/* The picture is 140% of the icon box, leaving room for the blur. */}
+              <Image
+                src={`/catch/coins/${icon.channel}.webp`}
+                alt=""
+                width={336}
+                height={336}
+                unoptimized
+                className="absolute -left-[20%] -top-[20%] h-[140%] w-[140%] max-w-none"
+              />
+            </span>
           </motion.span>
         );
       })}
