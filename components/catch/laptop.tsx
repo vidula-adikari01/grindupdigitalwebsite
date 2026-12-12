@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-// "MacBook Pro 14 — Realistic Mockup" by Alexander Greene, CC BY 4.0 (credited in the footer).
+// "MacBook Pro 14 — Realistic Mockup" by Alexander Greene, CC BY 4.0 (credited on /credits; the licence requires it).
 // Exported from Figma at 2432 x 1469. The display sits at x 249, y 36 and is 1934 x 1256.
 const MOCKUP = { src: "/catch/macbook-pro-14-cutout.png", width: 2432, height: 1469 };
 const SCREEN = { left: "10.238%", top: "2.451%", width: "79.523%", height: "85.5%" };

@@ -67,23 +67,15 @@ export function Footer({ light = false }: { light?: boolean }) {
         >
           <div className="text-center sm:text-left">
             <p className="text-sm text-zinc-500">&copy; {new Date().getFullYear()} GrindUp Digital. All rights reserved.</p>
-            <p className="mt-1 text-xs text-zinc-500">
-              Laptop mockup adapted from{" "}
-              <a href="https://www.figma.com/community/file/1032250363162630031" target="_blank" rel="noreferrer" className="underline">
-                MacBook Pro 14
-              </a>{" "}
-              by Alexander Greene,{" "}
-              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">
-                CC BY 4.0
-              </a>
-              .
-            </p>
           </div>
           <div className="flex items-center gap-6">
             <span className="text-sm text-zinc-500">Portfolio</span>
             <span className="text-sm text-zinc-500">Products</span>
             <Link href="/contact" className={`text-sm text-zinc-500 transition-colors ${light ? "hover:text-zinc-950" : "hover:text-white"}`}>
               Contact
+            </Link>
+            <Link href="/credits" className={`text-sm text-zinc-500 transition-colors ${light ? "hover:text-zinc-950" : "hover:text-white"}`}>
+              Credits
             </Link>
           </div>
         </motion.div>
