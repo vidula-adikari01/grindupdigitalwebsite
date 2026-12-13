@@ -3,7 +3,8 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Check, Inbox, Plus, Send, ShoppingCart, Wrench, X } from "lucide-react";
-import { contactDetails, systemColors } from "../data/site";
+import { systemColors } from "../data/site";
+import { sendEnquiry } from "../lib/send-enquiry";
 
 const options = [
   { id: "catch", title: "Catch", text: "Lead CRM & unified inbox", icon: Inbox },
@@ -16,6 +17,7 @@ const field = "rounded-xl border border-zinc-800 bg-zinc-950 px-4 text-white pla
 
 export function DemoRequestForm() {
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
   // /contact/demo?system=garageos arrives with GarageOS already ticked.
   const preset = useSearchParams().get("system");
   const [selected, setSelected] = useState<string[]>(() => options.filter((o) => o.id === preset).map((o) => o.id));
@@ -26,7 +28,7 @@ export function DemoRequestForm() {
   return (
     <form
       className="mt-8"
-      onSubmit={(event) => {
+      onSubmit={async (event) => {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
         const value = (key: string) => String(form.get(key) ?? "");
@@ -44,10 +46,19 @@ export function DemoRequestForm() {
           value("message"),
         ].join("\n");
 
-        window.location.href = `mailto:${contactDetails.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        setStatus(`Opening an email to ${contactDetails.email}.`);
+        const element = event.currentTarget;
+        setSending(true);
+        setStatus("Sending…");
+        const result = await sendEnquiry({ subject, name: String(form.get("name")), email: String(form.get("email")), message: body, botcheck: form.has("botcheck") });
+        setSending(false);
+        setStatus(result.status);
+        if (result.sent) {
+          element.reset();
+          setSelected([]);
+        }
       }}
     >
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <fieldset>
         <legend className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-500">
           What do you need? Pick one or more
@@ -131,7 +142,8 @@ export function DemoRequestForm() {
           </label>
           <button
             type="submit"
-            className="shimmer-btn inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200 sm:col-span-3"
+            disabled={sending}
+            className="shimmer-btn disabled:opacity-60 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200 sm:col-span-3"
           >
             Ask for a demo <Send size={17} aria-hidden="true" />
           </button>

@@ -29,6 +29,10 @@ export const systemColors: Record<string, string> = {
   counterpos: "from-[#ff7a45] to-[#e8456b]",
 };
 
+// Access key from web3forms.com for the enquiry forms. It is meant to be public.
+// While empty, the forms open the visitor's email app instead.
+export const web3formsAccessKey: string = "3bdfe67a-54d5-4e25-92f1-7db1333cc39d";
+
 export const socialLinks = [
   { label: "Facebook", href: "https://www.facebook.com/share/1BdFnYaJdY/?mibextid=wwXIfr" },
   { label: "Instagram", href: "https://www.facebook.com/share/1BdFnYaJdY/?mibextid=wwXIfr" },
