@@ -1,0 +1,36 @@
+# GrindUp Digital
+
+> GrindUp Digital is a creative digital agency in Sri Lanka for startups and growing businesses. It makes social media content and video, does branding, web design and digital strategy, and custom builds business systems and automation.
+
+## Services
+
+- Social media content: content calendars, post concepts, captions and repeatable design systems.
+- Video production: short-form edits, campaign videos, founder content and product explainers.
+- Branding: identity, messaging, creative direction and templates.
+- Web design: modern websites and landing pages.
+- Digital strategy: plans for visibility, positioning, content and channel growth.
+- Custom systems and AI automation: software built around how a business works.
+
+## Products
+
+- [Catch](https://www.grindupdigital.com/portfolio/catch): sales automation and lead follow-up. Brings WhatsApp, Messenger, Instagram and other inboxes into one place, replies automatically and follows up.
+- [GarageOS](https://www.grindupdigital.com/portfolio/garageos): workshop and spare parts management, with job cards, quotes, stock and invoicing for vehicle workshops.
+- [CounterPOS](https://www.grindupdigital.com/contact/demo?system=counterpos): point of sale system for shop counters, with cash and card payments.
+
+## Packages
+
+- Starter: 4 reels, 8 flyers, a monthly strategy call and a basic performance report.
+- Growth: 8 reels, 12 flyers, A/B ad creative testing, bi-weekly calls and a performance dashboard.
+- Performance: 15 reels, 20 flyers, ad account management, a monthly funnel audit and weekly strategy sessions.
+
+## Pages
+
+- [Portfolio](https://www.grindupdigital.com/portfolio)
+- [Packages](https://www.grindupdigital.com/products)
+- [Contact](https://www.grindupdigital.com/contact)
+- [Ask for a demo](https://www.grindupdigital.com/contact/demo)
+
+## Contact
+
+- Email: hello@grindupdigital.com
+- Phone: +94 76 770 0590
