@@ -9,6 +9,7 @@ import { Navbar } from "../../../components/navbar";
 
 export const metadata: Metadata = {
   title: "Catch: Sales Automation & Lead Follow-up",
+  alternates: { canonical: "/portfolio/catch" },
   description: "All your inboxes in one place, with automatic replies and follow-ups. WhatsApp, Messenger, Instagram and more.",
 };
 

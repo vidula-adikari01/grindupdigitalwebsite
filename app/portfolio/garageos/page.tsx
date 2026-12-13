@@ -6,6 +6,7 @@ import { Navbar } from "../../../components/navbar";
 
 export const metadata: Metadata = {
   title: "GarageOS: Workshop & Spare Parts Management",
+  alternates: { canonical: "/portfolio/garageos" },
   description: "Job cards, quotes, spare parts stock and invoicing for vehicle workshops.",
 };
 

@@ -7,10 +7,14 @@ import { useRef } from "react";
 import { contactDetails } from "../data/site";
 
 const footerLinks = {
-  Home: ["Services", "Strategy", "Work", "Testimonials"],
-  Portfolio: ["Posts", "Videos", "Branding", "Web"],
-  Products: ["Starter", "Growth", "Performance"],
-  Contact: ["Book a Call", contactDetails.email, contactDetails.phoneDisplay],
+  Home: [["Services", "/#features"], ["Strategy", "/#features"], ["Work", "/portfolio"], ["Testimonials", "/#testimonials"]],
+  Portfolio: [["Videos", "/portfolio"], ["Posts", "/portfolio?show=posts"], ["Web", "/portfolio?show=web"], ["Systems", "/portfolio?show=systems"]],
+  Products: [["Starter", "/products"], ["Growth", "/products"], ["Performance", "/products"]],
+  Contact: [
+    ["Book a Call", "/contact"],
+    [contactDetails.email, `mailto:${contactDetails.email}`],
+    [contactDetails.phoneDisplay, `tel:${contactDetails.phoneHref}`],
+  ],
 };
 
 export function Footer({ light = false }: { light?: boolean }) {
@@ -48,9 +52,12 @@ export function Footer({ light = false }: { light?: boolean }) {
             <div key={group}>
               <h4 className={`mb-4 text-sm font-semibold ${title}`}>{group}</h4>
               <ul className="space-y-3">
-                {links.map((link) => (
-                  <li key={link}>
-                    <span className={`text-sm text-zinc-500 transition-colors ${light ? "hover:text-zinc-950" : "hover:text-white"}`}>{link}</span>
+                {links.map(([label, href]) => (
+                  <li key={label}>
+                    {/* A plain link, so the portfolio opens on the right tab even when already there. */}
+                    <a href={href} className={`text-sm text-zinc-500 transition-colors ${light ? "hover:text-zinc-950" : "hover:text-white"}`}>
+                      {label}
+                    </a>
                   </li>
                 ))}
               </ul>

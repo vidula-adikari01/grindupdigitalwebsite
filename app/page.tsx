@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BentoGrid } from "../components/bento-grid";
@@ -8,10 +9,33 @@ import { Hero } from "../components/hero";
 import { Navbar } from "../components/navbar";
 import { PricingSection } from "../components/pricing-section";
 import { VideoShowcase } from "../components/video-showcase";
+import { contactDetails, siteUrl, socialLinks } from "../data/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+// The site name Google shows above the address.
+const website = { "@context": "https://schema.org", "@type": "WebSite", name: "GrindUp Digital", url: `${siteUrl}/` };
+
+// Tells search engines who the business is.
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "GrindUp Digital",
+  url: siteUrl,
+  logo: `${siteUrl}/logo/GrindUp_logo_purple.png`,
+  image: `${siteUrl}/opengraph-image`,
+  email: contactDetails.email,
+  telephone: contactDetails.phoneHref,
+  address: { "@type": "PostalAddress", addressCountry: "LK" },
+  sameAs: [...new Set(socialLinks.map((link) => link.href))],
+};
 
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-zinc-950">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([website, organization]) }} />
       <Navbar />
       <Hero />
       <BentoGrid />
@@ -33,7 +57,7 @@ export default function HomePage() {
       </section>
       <CatchBanner />
       <PricingSection />
-      <section className="px-4 py-24">
+      <section id="testimonials" className="px-4 py-24">
         <div className="mx-auto max-w-6xl">
           <div className="mb-12 space-y-4 text-center">
             <h2 className="text-3xl font-bold text-white sm:text-4xl md:text-5xl">What our clients say</h2>

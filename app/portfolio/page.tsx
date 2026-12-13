@@ -5,6 +5,8 @@ import { PortfolioGrid } from "../../components/portfolio-grid";
 
 export const metadata: Metadata = {
   title: "Portfolio",
+  description: "Videos, posts, websites and business systems made by GrindUp Digital for brands in Sri Lanka.",
+  alternates: { canonical: "/portfolio" },
 };
 
 export default function PortfolioPage() {

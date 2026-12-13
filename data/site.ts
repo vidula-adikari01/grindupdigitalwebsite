@@ -16,6 +16,8 @@ export const navItems = [
   { label: "Packages", href: "/products" },
 ];
 
+export const siteUrl = "https://www.grindupdigital.com";
+
 export const contactDetails = {
   email: "hello@grindupdigital.com",
   phoneDisplay: "+94 76 770 0590",

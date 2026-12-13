@@ -7,6 +7,8 @@ import { contactDetails, socialLinks } from "../../data/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
+  description: "Book a call with GrindUp Digital about content, video, branding, websites and growth strategy.",
+  alternates: { canonical: "/contact" },
 };
 
 function SocialIcon({ label }: { label: string }) {

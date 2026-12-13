@@ -6,6 +6,7 @@ import { Navbar } from "../../../components/navbar";
 
 export const metadata: Metadata = {
   title: "Ask for a Demo",
+  alternates: { canonical: "/contact/demo" },
   description: "Custom-built business systems, AI automation and software shaped around the way you work.",
 };
 

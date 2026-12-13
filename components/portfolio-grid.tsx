@@ -18,9 +18,11 @@ export function PortfolioGrid() {
   // Only one video plays at a time; starting another unmounts or pauses the previous one.
   const [playingSlug, setPlayingSlug] = useState<string | null>(null);
   const stopVideo = useCallback(() => setPlayingSlug(null), []);
-  // /portfolio?show=systems opens straight on the systems tab.
+  // /portfolio?show=systems (or posts, web) opens straight on that tab.
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("show") === "systems") setActive(systems);
+    const show = new URLSearchParams(window.location.search).get("show");
+    const match = show && filters.find((filter) => filter.toLowerCase().startsWith(show));
+    if (match) setActive(match);
   }, []);
   const visible = workItems.filter((item) => item.category === active);
   const portraitVideos = visible.filter((item) => item.orientation === "portrait");
