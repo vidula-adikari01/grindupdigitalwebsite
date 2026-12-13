@@ -129,22 +129,6 @@ textarea {
   animation: shimmer 3s ease-in-out infinite;
 }
 
-@keyframes pulse-glow {
-  0%,
-  100% {
-    opacity: 1;
-    box-shadow: 0 0 4px currentColor;
-  }
-  50% {
-    opacity: 0.55;
-    box-shadow: 0 0 14px currentColor;
-  }
-}
-
-.pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
 @keyframes marquee {
   0% {
     transform: translateX(0);
@@ -193,5 +177,19 @@ textarea {
 @keyframes channel-float {
   50% {
     transform: translate(var(--float-x), var(--float-y)) rotate(var(--float-rotate));
+  }
+}
+
+/* Entrance on page load; each element sets its own animation-delay. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }

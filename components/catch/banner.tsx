@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { FloatingChannels, type FloatingIcon } from "./channels";
 import { Laptop } from "./laptop";
 import { AppScreen } from "./screens";
@@ -16,9 +17,12 @@ const icons: FloatingIcon[] = [
 // Home page banner for Catch: a frosted glass panel over soft colour glows (the glows give the blur something to show).
 export function CatchBanner() {
   return (
-    <section aria-labelledby="catch-banner-title" className="px-4 py-12">
+    <section aria-labelledby="catch-banner-title" className="px-4 py-16">
       <div className="relative isolate mx-auto max-w-6xl">
         <FloatingChannels icons={icons} />
+        <p className="absolute -top-4 left-6 z-10 -rotate-3 rounded-lg bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.03em] text-zinc-950 shadow-lg shadow-black/40 sm:left-10 sm:text-sm">
+          Flagship product
+        </p>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -left-6 -top-10 h-64 w-64 rounded-full bg-brand/70 blur-3xl" />
           <div className="absolute -bottom-12 right-[8%] h-72 w-72 rounded-full bg-brand/60 blur-3xl" />
@@ -44,6 +48,15 @@ export function CatchBanner() {
           {(compact) => <AppScreen active="inbox" compact={compact} />}
         </Laptop>
         </div>
+      </div>
+      <div className="mt-12 flex justify-center">
+        <Link
+          href="/portfolio?show=systems"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-zinc-800 bg-transparent px-8 text-base font-semibold text-zinc-300 transition hover:border-zinc-700 hover:bg-zinc-900 hover:text-white"
+        >
+          See what we build for you
+          <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
     </section>
   );

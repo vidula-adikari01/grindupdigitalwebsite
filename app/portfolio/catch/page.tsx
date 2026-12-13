@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BellRing, Inbox, ListChecks, MessageCircle, Plus, Settings, UserCheck } from "lucide-react";
 import { ChannelIcon, FloatingChannels, type FloatingIcon } from "../../../components/catch/channels";
+import { Reveal } from "../../../components/catch/reveal";
 import { Showcase } from "../../../components/catch/showcase";
 import { Footer } from "../../../components/footer";
 import { Navbar } from "../../../components/navbar";
@@ -73,7 +74,7 @@ const heading = `copy-balance text-3xl font-bold tracking-tight text-zinc-950 sm
 function EnquireButton() {
   return (
     <Link
-      href="/contact?project=catch"
+      href="/contact/demo?system=catch"
       className="inline-flex h-14 items-center justify-center rounded-full bg-brand px-8 text-base font-bold !text-white transition hover:bg-brand-deep"
     >
       Enquire about Catch
@@ -90,139 +91,155 @@ export default function CatchPage() {
         <div className="hidden lg:block">
           <FloatingChannels icons={heroIcons} />
         </div>
-        <div className="mb-6 flex justify-center gap-3 lg:hidden">
+        <div className="rise-in mb-6 flex justify-center gap-3 lg:hidden">
           {(["whatsapp", "messenger", "instagram", "facebook"] as const).map((channel) => (
             <ChannelIcon key={channel} channel={channel} className="h-10 w-10" />
           ))}
         </div>
-        <h1 className="copy-balance mx-auto max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">
+        <h1 className="rise-in [animation-delay:100ms] copy-balance mx-auto max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">
           All your inboxes in one place, replying for you.
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-zinc-600">
+        <p className="rise-in [animation-delay:250ms] mx-auto mt-6 max-w-2xl text-lg leading-8 text-zinc-600">
           Catch brings WhatsApp, Messenger, Instagram and your other inboxes together and answers automatically. While you
           sleep or get on with your day, your sales engine keeps working.
         </p>
-        <div className="mb-16 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="rise-in [animation-delay:400ms] mb-16 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <EnquireButton />
           <a href="#how" className="inline-flex h-14 items-center rounded-full border border-zinc-300 bg-white px-8 font-bold transition hover:border-zinc-500">
             See how it works
           </a>
         </div>
-        <Showcase />
+        <div className="rise-in [animation-delay:550ms]">
+          <Showcase />
+        </div>
       </section>
 
       <section id="how" className="mx-auto max-w-5xl scroll-mt-24 px-4 py-20">
-        <h2 className={`${heading} text-center`}>One lead, from hello to sold</h2>
-        <ol className="mt-14 grid gap-10 md:grid-cols-4 md:gap-5">
-          {journey.map((step, index) => (
-            <li key={step.when} className="flex flex-col border-t-2 border-violet-200 pt-5">
-              <p className="text-sm font-semibold text-brand">{step.when}</p>
-              <h3 className="mt-2 text-xl font-bold">{step.title}</h3>
-              <p className="mb-5 mt-2 text-sm leading-6 text-zinc-600">{step.text}</p>
-              <p
-                className={`mt-auto w-fit max-w-full rounded-2xl px-4 py-2.5 text-sm ${
-                  index % 2 === 0 ? "rounded-bl-sm bg-zinc-100" : "rounded-br-sm bg-brand text-white md:ml-auto"
-                }`}
-              >
-                {step.chat}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <Reveal>
+          <h2 className={`${heading} text-center`}>One lead, from hello to sold</h2>
+          <ol className="mt-14 grid gap-10 md:grid-cols-4 md:gap-5">
+            {journey.map((step, index) => (
+              <li key={step.when} className="flex flex-col border-t-2 border-violet-200 pt-5">
+                <p className="text-sm font-semibold text-brand">{step.when}</p>
+                <h3 className="mt-2 text-xl font-bold">{step.title}</h3>
+                <p className="mb-5 mt-2 text-sm leading-6 text-zinc-600">{step.text}</p>
+                <p
+                  className={`mt-auto w-fit max-w-full rounded-2xl px-4 py-2.5 text-sm ${
+                    index % 2 === 0 ? "rounded-bl-sm bg-zinc-100" : "rounded-br-sm bg-brand text-white md:ml-auto"
+                  }`}
+                >
+                  {step.chat}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-5xl px-4 py-20">
-        <h2 className={`${heading} text-center`}>You decide when a person steps in</h2>
-        <p className="mx-auto mt-4 max-w-xl text-center leading-7 text-zinc-600">
-          Set the rules once. Catch handles the routine and organises every chat, and your team gets the ones that need them.
-        </p>
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {[
-            { title: "Catch handles it", items: automatic, tone: "bg-violet-50" },
-            { title: "Your team takes over", items: human, tone: "bg-zinc-100" },
-          ].map((column) => (
-            <div key={column.title} className={`rounded-3xl p-8 ${column.tone}`}>
-              <h3 className="text-2xl font-bold">{column.title}</h3>
-              <ul className="mt-5 divide-y divide-zinc-200">
-                {column.items.map((item) => (
-                  <li key={item} className="py-3 text-zinc-700">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="px-4 py-8">
-        <div className="mx-auto max-w-5xl rounded-3xl bg-zinc-950 px-6 py-14 text-white sm:px-10">
-          <h2 className="copy-balance mx-auto max-w-2xl text-center text-3xl font-bold tracking-tight sm:text-5xl">
-            You sleep. Your sales engine keeps working.
-          </h2>
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
-            {overnight.map((message) => (
-              <li key={message.time} className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                <div className="flex items-center justify-between">
-                  <ChannelIcon channel={message.channel} className="h-9 w-9" />
-                  <span className="text-sm text-zinc-400">{message.time}</span>
-                </div>
-                <p className="mt-4 w-fit rounded-2xl rounded-bl-sm bg-white/10 px-4 py-2 text-sm">{message.ask}</p>
-                <p className="ml-auto mt-2 w-fit rounded-2xl rounded-br-sm bg-brand px-4 py-2 text-sm">{message.answer}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="bg-zinc-50 px-4 py-20">
-        <div className="mx-auto max-w-5xl">
-          <h2 className={heading}>What you get</h2>
-          <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map(({ icon: Icon, title, text }) => (
-              <div key={title}>
-                <Icon className="mb-4 h-7 w-7 text-brand" aria-hidden="true" />
-                <h3 className="text-xl font-bold">{title}</h3>
-                <p className="mt-1.5 leading-7 text-zinc-600">{text}</p>
+        <Reveal>
+          <h2 className={`${heading} text-center`}>You decide when a person steps in</h2>
+          <p className="mx-auto mt-4 max-w-xl text-center leading-7 text-zinc-600">
+            Set the rules once. Catch handles the routine and organises every chat, and your team gets the ones that need them.
+          </p>
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {[
+              { title: "Catch handles it", items: automatic, tone: "bg-violet-50" },
+              { title: "Your team takes over", items: human, tone: "bg-zinc-100" },
+            ].map((column) => (
+              <div key={column.title} className={`rounded-3xl p-8 ${column.tone}`}>
+                <h3 className="text-2xl font-bold">{column.title}</h3>
+                <ul className="mt-5 divide-y divide-zinc-200">
+                  {column.items.map((item) => (
+                    <li key={item} className="py-3 text-zinc-700">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
+      </section>
+
+      <section className="px-4 py-8">
+        <Reveal>
+          <div className="mx-auto max-w-5xl rounded-3xl bg-zinc-950 px-6 py-14 text-white sm:px-10">
+            <h2 className="copy-balance mx-auto max-w-2xl text-center text-3xl font-bold tracking-tight sm:text-5xl">
+              You sleep. Your sales engine keeps working.
+            </h2>
+            <ul className="mt-10 grid gap-4 md:grid-cols-3">
+              {overnight.map((message) => (
+                <li key={message.time} className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <div className="flex items-center justify-between">
+                    <ChannelIcon channel={message.channel} className="h-9 w-9" />
+                    <span className="text-sm text-zinc-400">{message.time}</span>
+                  </div>
+                  <p className="mt-4 w-fit rounded-2xl rounded-bl-sm bg-white/10 px-4 py-2 text-sm">{message.ask}</p>
+                  <p className="ml-auto mt-2 w-fit rounded-2xl rounded-br-sm bg-brand px-4 py-2 text-sm">{message.answer}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </section>
+
+      <section className="bg-zinc-50 px-4 py-20">
+        <Reveal>
+          <div className="mx-auto max-w-5xl">
+            <h2 className={heading}>What you get</h2>
+            <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 sm:mt-12 sm:gap-x-10 sm:gap-y-10 lg:grid-cols-3">
+              {features.map(({ icon: Icon, title, text }) => (
+                <div key={title}>
+                  <Icon className="mb-4 h-7 w-7 text-brand" aria-hidden="true" />
+                  <h3 className="text-base font-bold leading-snug sm:text-xl">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-6 text-zinc-600 sm:text-base sm:leading-7">{text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-5xl px-4 py-20">
-        <h2 className={heading}>Made for businesses that sell in chat</h2>
-        <ul className="mt-10 divide-y divide-zinc-200 border-y border-zinc-200">
-          {businesses.map((business) => (
-            <li key={business.title} className="grid gap-1 py-5 sm:grid-cols-2 sm:items-baseline">
-              <h3 className="text-2xl font-bold">{business.title}</h3>
-              <p className="text-zinc-600">{business.text}</p>
-            </li>
-          ))}
-        </ul>
+        <Reveal>
+          <h2 className="copy-balance text-2xl font-bold tracking-tight text-zinc-950 sm:text-5xl">Made for businesses that sell in chat</h2>
+          <ul className="mt-6 divide-y divide-zinc-200 border-y border-zinc-200 sm:mt-10">
+            {businesses.map((business) => (
+              <li key={business.title} className="grid gap-0.5 py-3 sm:grid-cols-2 sm:items-baseline sm:gap-1 sm:py-5">
+                <h3 className="text-base font-bold sm:text-2xl">{business.title}</h3>
+                <p className="text-sm text-zinc-600 sm:text-base">{business.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-3xl px-4 py-12">
-        <h2 className={`${heading} text-center`}>Questions</h2>
-        <div className="mt-10 divide-y divide-zinc-200 border-y border-zinc-200">
-          {faqs.map((faq) => (
-            <details key={faq.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
-                {faq.q}
-                <Plus className="h-5 w-5 shrink-0 transition group-open:rotate-45" aria-hidden="true" />
-              </summary>
-              <p className="mt-3 max-w-xl leading-7 text-zinc-600">{faq.a}</p>
-            </details>
-          ))}
-        </div>
+        <Reveal>
+          <h2 className={`${heading} text-center`}>Questions</h2>
+          <div className="mt-10 divide-y divide-zinc-200 border-y border-zinc-200">
+            {faqs.map((faq) => (
+              <details key={faq.q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+                  {faq.q}
+                  <Plus className="h-5 w-5 shrink-0 transition group-open:rotate-45" aria-hidden="true" />
+                </summary>
+                <p className="mt-3 max-w-xl leading-7 text-zinc-600">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       <section className="px-4 py-20">
-        <div className="mx-auto max-w-5xl rounded-3xl bg-violet-100 px-6 py-16 text-center">
-          <h2 className={heading}>Stop losing leads in your chats</h2>
-          <p className="mx-auto mb-8 mt-4 max-w-md text-zinc-600">Contact us and we will audit how you handle leads today, then build Catch to fit.</p>
-          <EnquireButton />
-        </div>
+        <Reveal>
+          <div className="mx-auto max-w-5xl rounded-3xl bg-violet-100 px-6 py-16 text-center">
+            <h2 className={heading}>Stop losing leads in your chats</h2>
+            <p className="mx-auto mb-8 mt-4 max-w-md text-zinc-600">Contact us and we will audit how you handle leads today, then build Catch to fit.</p>
+            <EnquireButton />
+          </div>
+        </Reveal>
       </section>
 
       <Footer light />

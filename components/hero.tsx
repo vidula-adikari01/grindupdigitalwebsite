@@ -38,19 +38,18 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mb-8 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900 px-4 py-2"
         >
-          <span className="h-2 w-2 rounded-full bg-lime pulse-glow" />
           <span className="text-sm text-zinc-400">Creative digital agency for startups and growing businesses</span>
         </motion.div>
 
         <h1 className="mb-6 text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
-          <span className="block overflow-hidden">
-            <motion.span className="block" variants={textRevealVariants} initial="hidden" animate="visible" custom={0}>
+          <span className="-mb-[0.15em] block overflow-hidden">
+            <motion.span className="block pb-[0.15em]" variants={textRevealVariants} initial="hidden" animate="visible" custom={0}>
               Build a brand
             </motion.span>
           </span>
-          <span className="block overflow-hidden">
+          <span className="-mb-[0.15em] block overflow-hidden">
             <motion.span
-              className="block text-zinc-500"
+              className="block pb-[0.15em] text-zinc-500"
               variants={textRevealVariants}
               initial="hidden"
               animate="visible"

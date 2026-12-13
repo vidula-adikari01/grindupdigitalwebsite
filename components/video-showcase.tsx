@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { showcaseVideos, type ShowcaseVideo } from "../data/site";
+import { VideoSpinner } from "./video-spinner";
 
 // Copies of the list rendered side by side so the loop never shows a gap on wide screens.
 const COPIES = 4;
@@ -17,6 +18,7 @@ type ShowcaseCardProps = {
 
 function ShowcaseCard({ item, playing, onToggle, onStop }: ShowcaseCardProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -63,12 +65,16 @@ function ShowcaseCard({ item, playing, onToggle, onStop }: ShowcaseCardProps) {
           playsInline
           preload="none"
           draggable={false}
+          onPlay={(event) => setLoading(event.currentTarget.readyState < HTMLMediaElement.HAVE_FUTURE_DATA)}
+          onWaiting={() => setLoading(true)}
+          onPlaying={() => setLoading(false)}
           onEnded={(event) => {
             event.currentTarget.load(); // back to the thumbnail
             onStop();
           }}
           className="h-full w-full object-cover"
         />
+        {playing && loading && <VideoSpinner />}
         {!playing && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/10 transition group-hover:bg-black/25">
             <Play className="h-14 w-14 fill-white text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition group-hover:scale-110" />

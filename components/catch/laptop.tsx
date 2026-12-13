@@ -13,11 +13,12 @@ const NOTCH_HEIGHT = 40 / 1934; // relative to the display width
 type LaptopProps = {
   label: string;
   children: (compact: boolean) => React.ReactNode;
+  appName?: string; // shown in the menu bar
 };
 
 // Screens are drawn at a fixed size and scaled to fit, so they stay a true "screenshot" at any width.
 // Narrow laptops get a smaller canvas with fewer panels, which keeps the text readable on phones.
-export function Laptop({ label, children }: LaptopProps) {
+export function Laptop({ label, children, appName = "Catch" }: LaptopProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
 
@@ -56,7 +57,7 @@ export function Laptop({ label, children }: LaptopProps) {
               className="flex shrink-0 items-center justify-between border-b border-zinc-200 bg-zinc-100 px-3 font-semibold text-zinc-600"
               style={{ height: menu, fontSize: menu * 0.55 }}
             >
-              <span>Catch</span>
+              <span>{appName}</span>
               <span>9:43 pm</span>
             </div>
             <div className="min-h-0 flex-1">{children(compact)}</div>

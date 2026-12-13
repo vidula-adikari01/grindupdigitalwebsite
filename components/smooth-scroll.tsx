@@ -19,8 +19,19 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
 
     const frame = requestAnimationFrame(raf);
 
+    // A link clicked while the page is still gliding would carry the glide onto the next page
+    // and land it near the bottom, so end the glide at the click.
+    function stopGlide(event: MouseEvent) {
+      if ((event.target as Element).closest("a[href]")) {
+        lenis.stop();
+        lenis.start();
+      }
+    }
+    document.addEventListener("click", stopGlide, true);
+
     return () => {
       cancelAnimationFrame(frame);
+      document.removeEventListener("click", stopGlide, true);
       lenis.destroy();
     };
   }, []);

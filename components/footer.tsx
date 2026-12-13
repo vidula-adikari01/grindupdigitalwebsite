@@ -40,7 +40,6 @@ export function Footer({ light = false }: { light?: boolean }) {
             </Link>
             <p className="mb-4 text-sm text-zinc-500">Creative digital agency for startups and growing businesses.</p>
             <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 ${rule} ${light ? "bg-zinc-50" : "bg-zinc-900"}`}>
-              <span className={`h-2 w-2 rounded-full pulse-glow ${light ? "bg-emerald-500" : "bg-lime"}`} />
               <span className={`text-xs ${light ? "text-zinc-600" : "text-zinc-400"}`}>Ready for new projects</span>
             </div>
           </div>

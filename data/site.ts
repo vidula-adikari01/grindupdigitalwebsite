@@ -22,6 +22,13 @@ export const contactDetails = {
   phoneHref: "+94767700590",
 };
 
+// Banner colour of each system, shared by the portfolio and the demo page.
+export const systemColors: Record<string, string> = {
+  catch: "from-[#10b981] to-[#047857]",
+  garageos: "from-[#3b6cff] to-[#1e3fd1]",
+  counterpos: "from-[#ff7a45] to-[#e8456b]",
+};
+
 export const socialLinks = [
   { label: "Facebook", href: "https://www.facebook.com/share/1BdFnYaJdY/?mibextid=wwXIfr" },
   { label: "Instagram", href: "https://www.facebook.com/share/1BdFnYaJdY/?mibextid=wwXIfr" },
@@ -115,18 +122,37 @@ export const workItems = [
     title: "Catch",
     category: "Systems & Automations",
     slug: "catch",
-    text: "Sales automation & lead follow-up system",
-    metric: "Unified inbox system",
+    subtitle: "Lead CRM & unified inbox",
+    text: "Brings every chat into one inbox, replies automatically and follows up until the sale.",
+    metric: "Sales automation",
     accent: "from-brand via-cyan to-zinc-950",
+    image: "/catch/macbook-pro-14-cutout.png",
     href: "/portfolio/catch",
+    cta: "View preview",
   },
   {
-    title: "Online Computer Spare Parts Management System",
+    title: "GarageOS",
     category: "Systems & Automations",
-    slug: "online-computer-spare-parts-management-system",
-    text: "A workflow-focused software solution designed for spare parts operations and efficient business management.",
-    metric: "Business software",
-    accent: "from-cyan via-brand to-zinc-950",
+    slug: "garageos",
+    subtitle: "Workshop & spare parts management",
+    text: "Job cards, quotes, spare parts stock and invoicing for vehicle workshops.",
+    metric: "Workshop software",
+    accent: "from-brand via-cyan to-zinc-950",
+    image: "/systems/garage-mechanic.webp",
+    href: "/contact/demo?system=garageos",
+    cta: "Ask for a demo",
+  },
+  {
+    title: "CounterPOS",
+    category: "Systems & Automations",
+    slug: "counterpos",
+    subtitle: "Point of sale system",
+    text: "Billing and checkout for shop counters, with cash and card payments.",
+    metric: "Retail software",
+    accent: "from-brand via-cyan to-zinc-950",
+    image: "/systems/pos-counter.webp",
+    href: "/contact/demo?system=counterpos",
+    cta: "Ask for a demo",
   },
   {
     title: "Brand Post Concept 01",
@@ -412,7 +438,6 @@ export const homeHighlights = [
 
 // Homepage results marquee, shown in this order starting from the left.
 // The right-hand stat is the outcome that matters most for each video (likes, shares, leads, sales, sign-ups...).
-// TODO: replace "—" stats with real figures.
 export type ShowcaseVideo = {
   src: string;
   poster: string;
@@ -436,7 +461,7 @@ export const showcaseVideos: ShowcaseVideo[] = [
     category: "Automotive",
     stats: [
       { value: "10K+", label: "Views" },
-      { value: "—", label: "Likes" },
+      { value: "+200%", label: "Reach gain" },
     ],
   },
   {
